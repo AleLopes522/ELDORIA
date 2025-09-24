@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia de Poções e Atributos</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #2c3e50; /* Azul escuro */
+            color: #ecf0f1; /* Cinza claro */
+            margin: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            background-color: #34495e; /* Azul médio */
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            padding: 25px;
+            margin-bottom: 20px;
+            border-left: 5px solid #1abc9c; /* Detalhe verde/água */
+        }
+        h1 {
+            color: #1abc9c; /* Verde/água */
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.8em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        h2 {
+            color: #f1c40f; /* Amarelo */
+            border-bottom: 2px solid #f1c40f;
+            padding-bottom: 10px;
+            margin-top: 25px;
+            font-size: 1.8em;
+        }
+        h3 {
+            color: #e67e22; /* Laranja */
+            margin-top: 20px;
+            font-size: 1.4em;
+        }
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+        li::before {
+            content: "✨"; /* Ícone de brilho */
+            position: absolute;
+            left: 0;
+            color: #e67e22; /* Laranja */
+        }
+        strong {
+            color: #ecf0f1;
+        }
+        .info-detail {
+            font-size: 0.9em;
+            color: #bdc3c7; /* Cinza mais escuro */
+        }
+        .mana-potion-detail li::before {
+            content: "💧"; /* Ícone de gota para mana */
+            color: #3498db; /* Azul para mana */
+        }
+        .attribute-item-detail li::before {
+            content: "💎"; /* Ícone de gema para atributos */
+            color: #9b59b6; /* Roxo para atributos */
+        }
+        .warning {
+            color: #e74c3c; /* Vermelho para aviso */
+            font-weight: bold;
+            text-align: center;
+            margin-top: 20px;
+            padding: 10px;
+            border: 2px dashed #e74c3c;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Guia de Poções e Atributos Essenciais</h1>
+
+    <div class="container">
+        <h2>Poções de Cura</h2>
+        <ul>
+            <li><strong>Poção de Cura Menor:</strong> Cura 50% da vida a cada 5 segundos, durando 20 segundos. Dropada por **mobs** comuns.</li>
+            <li><strong>Poção de Cura Média:</strong> Cura 100% da vida a cada 20 segundos, durando 40 segundos. **Craftada** pelos Anões.</li>
+            <li><strong>Poção de Cura Superior:</strong> Cura 150% da vida a cada 40 segundos, durando 40 segundos. Dropada por **chefes (bosses)**.</li>
+        </ul>
+        <p class="info-detail">Poções vitais para restaurar sua vida durante suas aventuras.</p>
+    </div>
+
+    <div class="container">
+        <h2>Poções de Mana</h2>
+        <ul class="mana-potion-detail">
+            <li><strong>Poção de Mana Menor:</strong> Restaura 50% da mana. **Craftada** pelos Anões.</li>
+            <li><strong>Poção de Mana Superior:</strong> Restaura 100% da mana. **Craftada** pelos Anões.</li>
+        </ul>
+        <p class="info-detail">Essenciais para conjuradores e aqueles que dependem de habilidades mágicas.</p>
+    </div>
+
+    <div class="container">
+        <h2>Itens de Aumento de Atributo</h2>
+        <ul class="attribute-item-detail">
+            <li><strong>Cristal Atributo Menor:</strong> Concede **+3 INT** e **+3 MEM**. **Craftado** pelos Anões.</li>
+            <li><strong>Cristal Atributo Menor:</strong> Concede **+3 TEX** e **+3 FOR**. **Craftado** pelos Anões.</li>
+            <li><strong>Cristal Atributo Menor:</strong> Concede **+3 SPD** e **+3 AGI**. **Craftado** pelos Anões.</li>
+            <li><strong>Essência de Inteligência:</strong> Concede **+5 INT**. Dropada por **chefes (bosses)**.</li>
+            <li><strong>Essência de Memória:</strong> Concede **+5 MEM**. Dropada por **chefes (bosses)**.</li>
+            <li><strong>Essência de Velocidade:</strong> Concede **+5 SPD**. Dropada por **chefes (bosses)**.</li>
+            <li><strong>Essência de Agilidade:</strong> Concede **+5 AGI**. Dropada por **chefes (bosses)**.</li>
+            <li><strong>Essência de Defesa:</strong> Concede **+5 DEx**. Dropada por **chefes (bosses)**.</li>
+        </ul>
+        <p class="info-detail">Artefatos poderosos para aprimorar permanentemente suas habilidades.</p>
+        <p class="warning">
+            **ATENÇÃO:** Itens de atributo dropados por chefes são **permanentes**, só podem ser usados **uma única vez** e não podem ser removidos. Escolha seus atributos com sabedoria!
+        </p>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>As Ruínas Antigas: Eco de uma Era Esquecida</title>
+<style>
+/* --- CSS PRINCIPAL DO TEMA "AVENTURA EM ELDORIA" --- */
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    margin: 20px;
+    background-color: #f4f4f4;
+    color: #333;
+    display: block;
+}
+
+.content-wrapper {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: flex-start;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding-top: 20px;
+}
+
+.sidebar-left, .sidebar-right {
+    flex-shrink: 0;
+    width: 280px;
+}
+
+.main-content-wrapper {
+    flex-grow: 1;
+    max-width: 900px;
+    background: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar-right-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    flex-shrink: 0;
+    width: 280px;
+}
+
+h1, h2, h3 {
+    color: #2c3e50;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+h2 {
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+    margin-top: 40px;
+}
+
+h3 {
+    font-size: 1.5em;
+    margin-top: 30px;
+    text-align: left;
+    color: #d35400;
+}
+
+p {
+    margin-bottom: 15px;
+    text-align: justify;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 20px;
+}
+
+ul li {
+    background: #e9e9e9;
+    margin-bottom: 10px;
+    padding: 10px 15px;
+    border-radius: 5px;
+    position: relative;
+    padding-left: 15px;
+}
+
+ul li::before {
+    content: none;
+}
+
+ul li strong {
+    color: #d35400;
+}
+
+.race-section {
+    background-color: #fcfcfc;
+    border: 1px solid #eee;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 8px;
+}
+
+.race-section p {
+    margin-bottom: 10px;
+}
+
+.note {
+    font-style: italic;
+    color: #777;
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px dashed #ccc;
+}
+
+.login-form, .sidebar-section, .image-gallery-section {
+    background-color: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+    border: 1px solid #eee;
+    margin-bottom: 20px;
+}
+
+.login-form h4, .sidebar-section h4, .image-gallery-section h4 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: #2c3e50;
+    text-align: center;
+}
+
+.login-form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #555;
+}
+
+.login-form input {
+    width: calc(100% - 20px);
+    padding: 8px 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.login-form button {
+    background-color: #d35400;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    width: 100%;
+    font-size: 1em;
+    transition: background-color 0.3s ease;
+}
+
+.login-form button:hover {
+    background-color: #e67e22;
+}
+
+.sidebar-section ul {
+    padding: 0;
+    list-style: none;
+}
+
+.sidebar-section li {
+    margin-bottom: 8px;
+}
+
+.sidebar-section a {
+    color: #2c3e50;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.sidebar-section a:hover {
+    color: #d35400;
+    text-decoration: underline;
+}
+
+.image-slot {
+    width: 100%;
+    height: 120px;
+    background-color: #d8d8d8;
+    border: 1px dashed #aaa;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #666;
+    font-size: 0.9em;
+    font-style: italic;
+    box-sizing: border-box;
+}
+
+.image-slot:last-child {
+    margin-bottom: 0;
+}
+
+.image-slot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+@media (max-width: 1200px) {
+    .content-wrapper {
+        flex-direction: column;
+        align-items: center;
+        margin: 10px auto;
+        padding-top: 10px;
+    }
+    .sidebar-left, .sidebar-right, .main-content-wrapper, .sidebar-right-container {
+        width: 100%;
+        max-width: 900px;
+        padding-top: 0;
+    }
+    .sidebar-right-container {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+    .sidebar-right {
+        width: calc(50% - 10px);
+    }
+    #countdown-container {
+        margin: 10px auto;
+        width: 95%;
+    }
+    #countdown-timer {
+        gap: 10px;
+        padding: 15px 25px;
+    }
+    #countdown-timer .time-number {
+        font-size: 2.2em;
+    }
+    .label {
+        font-size: 0.7em;
+    }
+}
+
+@media (max-width: 600px) {
+    .sidebar-right {
+        width: 100%;
+    }
+    .main-content-wrapper, .login-form, .sidebar-section, .image-gallery-section, #countdown-container {
+        padding: 15px;
+    }
+    h1 {
+        font-size: 2.5em;
+    }
+    h2 {
+        font-size: 1.8em;
+    }
+    h3 {
+        font-size: 1.3em;
+    }
+    #countdown-timer {
+        gap: 5px;
+    }
+    #countdown-timer .time-number {
+        font-size: 1.8em;
+    }
+    .label {
+        font-size: 0.6em;
+    }
+}
+
+/* Cronômetro */
+#countdown-container {
+    text-align: center;
+    padding: 15px 0;
+    margin-bottom: 30px;
+    background-color: #2c3e50;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    border: 1px solid #34495e;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    width: 90%;
+}
+
+#countdown-timer {
+    display: inline-flex;
+    gap: 25px;
+    align-items: flex-end;
+    background-color: transparent;
+}
+
+#countdown-timer > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 65px;
+}
+
+#countdown-timer .time-number {
+    font-size: 3em;
+    color: #d35400;
+    text-shadow: 0 0 8px rgba(211, 84, 0, 0.5);
+    line-height: 1;
+}
+
+.label {
+    font-size: 0.85em;
+    color: #f4f4f4;
+    margin-top: 5px;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+/* Conteúdo Ruínas Antigas */
+h1 { color: #d35400; text-align:center; margin-bottom:40px; font-size:3em; }
+.container {
+    background-color:#fff;
+    border-radius:8px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+    padding:30px;
+    margin-bottom:30px;
+    border:1px solid #eee;
+}
+.container h2 { color:#2c3e50; border-bottom:2px solid #eee; padding-bottom:10px; margin-top:40px; font-size:2em; }
+.container h3 { color:#d35400; font-size:1.5em; margin-top:30px; text-align:left; }
+.container ul { padding-left:20px; list-style:none; }
+.drop-rate {
+    color:#d35400; font-weight:bold; display:block; text-align:center;
+    background-color:#fcfcfc; padding:15px; border-radius:8px; border-left:4px solid #d35400;
+    margin-top:25px; box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+.item-rarity { font-style:italic; color:#28a745; font-weight:bold; }
+strong { color:#333; }
+p span { color:inherit; }
+</style>
+</head>
+<body>
+
+<div id="countdown-container">
+    <div id="countdown-timer">
+        <div><span id="days" class="time-number">00</span><div class="label">Dias</div></div>
+        <div><span id="hours" class="time-number">00</span><div class="label">Horas</div></div>
+        <div><span id="minutes" class="time-number">00</span><div class="label">Minutos</div></div>
+        <div><span id="seconds" class="time-number">00</span><div class="label">Segundos</div></div>
+    </div>
+</div>
+
+<h1>As Ruínas Antigas: Eco de uma Era Esquecida</h1>
+
+<div class="content-wrapper">
+    <article class="sidebar-left">
+        <div class="login-form">
+            <h4>Acesso de Aventureiro</h4>
+            <form action="#" method="post">
+                <label for="email">E-mail:</label>
+                <input type="email" id="email" name="email" required>
+                <label for="password">Senha:</label>
+                <input type="password" id="password" name="password" required>
+                <button type="submit">Entrar em Eldoria</button>
+            </form>
+        </div>
+        <p style="text-align: center; margin-top: -10px; margin-bottom: 20px; font-size: 0.9em; color: #666;">
+            Ainda não é um aventureiro? <br><a href="#" style="color: #d35400; text-decoration: none;">Crie sua conta!</a>
+        </p>
+
+        <!-- Sidebar Sections -->
+        <div class="sidebar-section">
+            <h4>Pagina Inicial</h4>
+            <ul>
+                <li><a href="index.html">Pagina Inicial</a></li>
+            </ul>
+        </div>
+
+        <div class="sidebar-section">
+            <h4>Explorando Eldoria</h4>
+            <ul>
+                <li><a href="castelos.html">Castelos de Eldoria</a></li>
+                <li><a href="">Cidades e Vilarejos</a></li>
+                <li><a href="#">Ruínas Antigas</a></li>
+                <li><a href="#">Locais Mágicos</a></li>
+            </ul>
+        </div>
+
+        <div class="sidebar-section">
+            <h4>Rank de raças e classes</h4>
+            <ul>
+                <li><a href="rank.html">Rankings</a></li>
+            </ul>
+        </div>
+
+        <div class="sidebar-section">
+            <h4>Mercado do Aventureiro</h4>
+            <ul>
+                <li><a href="loja de arma e armaduras.html">Loja de armas e armaduras</a></li>
+                <li><a href="loja de poções.html">Loja de poções</a></li>
+                <li><a href="mercado de recursos.html">Mercado de recursos</a></li>
+            </ul>
+        </div>
+    </article>
+
+    <div class="main-content-wrapper container">
+        <h2>Sobre as Ruínas Antigas</h2>
+        <p>As Ruínas Antigas são vestígios de uma civilização esquecida em Eldoria, repletas de mistérios e relíquias mágicas. Cada pedra conta histórias de guerras passadas, sabedoria ancestral e segredos que aguardam aventureiros corajosos para serem descobertos.</p>
+
+        <h3>Inimigos Comuns</h3>
+        <ul>
+            <li><strong>Espectros Ancestrais:</strong> Fantasmas dos antigos guardiões das ruínas, atacam intrusos com magias sombrias.</li>
+            <li><strong>Golem de Pedra:</strong> Criaturas formadas a partir das próprias ruínas, extremamente resistentes e lentos.</li>
+            <li><strong>Aranhas Gigantes:</strong> Habitantes dos corredores escuros, atacam em grupos e podem paralisar suas presas.</li>
+        </ul>
+
+        <h3>Loot e Recompensas</h3>
+        <ul>
+            <li class="drop-rate">Anel Místico <span class="item-rarity">Raro</span></li>
+            <li class="drop-rate">Espada dos Antigos <span class="item-rarity">Épico</span></li>
+            <li class="drop-rate">Fragmento de Cristal <span class="item-rarity">Comum</span></li>
+        </ul>
+
+        <p class="note">A exploração dessas ruínas exige preparo e coragem. Aventureiros são avisados: somente os destemidos alcançam as verdadeiras recompensas.</p>
+    </div>
+
+    <aside class="sidebar-right-container">
+        <div class="sidebar-right image-gallery-section">
+            <h4>Galeria de Imagens</h4>
+            <div class="image-slot">Imagem 1</div>
+            <div class="image-slot">Imagem 2</div>
+            <div class="image-slot">Imagem 3</div>
+        </div>
+    </aside>
+</div>
+
+<script>
+// --- SCRIPT DO CRONÔMETRO ---
+function countdown() {
+    const targetDate = new Date("2025-12-31T00:00:00").getTime();
+    const now = new Date().getTime();
+    const distance = targetDate - now;
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    document.getElementById("days").textContent = String(days).padStart(2,"0");
+    document.getElementById("hours").textContent = String(hours).padStart(2,"0");
+    document.getElementById("minutes").textContent = String(minutes).padStart(2,"0");
+    document.getElementById("seconds").textContent = String(seconds).padStart(2,"0");
+}
+setInterval(countdown, 1000);
+</script>
+
+</body>
+</html>

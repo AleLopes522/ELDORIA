@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lojas de Armas e Armaduras: Praticidade para Aventureiros</title>
+    <style>
+        /* --- CSS da página "Aventura em Eldoria" aplicado aqui --- */
+        #countdown-container {
+            text-align: center;
+            padding: 15px 0;
+            margin-bottom: 30px;
+            background-color: #2c3e50; /* Cor dos cabeçalhos do seu site */
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            border: 1px solid #34495e; /* Um tom de cinza azulado para a borda */
+            max-width: 1200px; /* Limita a largura do cronômetro */
+            margin-left: auto; /* Centraliza */
+            margin-right: auto; /* Centraliza */
+            width: 90%; /* Garante que ocupe a maior parte da largura em telas grandes */
+        }
+        #countdown-container h4 {
+            color: #f4f4f4; /* Cor do fundo geral do seu body para contraste */
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+        #countdown-timer {
+            display: inline-flex;
+            gap: 25px;
+            align-items: flex-end; /* Alinha os rótulos para baixo */
+        }
+        #countdown-timer > div {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 65px;
+        }
+        #countdown-timer .time-number {
+            font-size: 3em; /* Tamanho maior para os números */
+            color: #d35400; /* Cor de destaque (laranja) do seu site */
+            text-shadow: 0 0 8px rgba(211, 84, 0, 0.5); /* Sombra suave para o laranja */
+            line-height: 1; /* Ajusta a altura da linha */
+        }
+        .label {
+            font-size: 0.85em;
+            color: #f4f4f4; /* Cor do fundo geral do seu body para contraste */
+            margin-top: 5px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        /* --- STYLES EXISTENTES DO SEU CÓDIGO --- */
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 20px;
+            background-color: #f4f4f4;
+            color: #333;
+            display: block; /* Garante que o body não atrapalhe o layout de colunas */
+        }
+
+        /* Novo wrapper para o conteúdo principal e sidebars */
+        .content-wrapper {
+            display: flex;
+            gap: 20px; /* Espaço entre as colunas */
+            justify-content: center; /* Centraliza o conteúdo horizontalmente */
+            align-items: flex-start; /* Alinha o conteúdo ao topo */
+            max-width: 1400px; /* Limita a largura total do conteúdo */
+            margin: 0 auto; /* Centraliza o wrapper */
+            padding-top: 20px; /* Espaço entre o cronômetro e o conteúdo */
+        }
+
+        .sidebar-left, .sidebar-right {
+            flex-shrink: 0; /* Prevent sidebars from shrinking */
+            width: 280px; /* Fixed width for sidebars */
+            /* padding-top: 20px; Removido, agora controlado pelo content-wrapper */
+        }
+        .main-content-wrapper {
+            flex-grow: 1; /* Allow main content to take remaining space */
+            max-width: 900px;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .sidebar-right-container { /* New container for the right sidebars */
+            display: flex;
+            flex-direction: column; /* Stack right sidebars vertically */
+            gap: 20px; /* Space between the right sidebars */
+            flex-shrink: 0;
+            width: 280px; /* Same width as sidebar-left for consistency */
+            /* padding-top: 20px; Removido, agora controlado pelo content-wrapper */
+        }
+        h1, h2, h3 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        h2 {
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+            margin-top: 40px;
+        }
+        h3 {
+            font-size: 1.5em;
+            margin-top: 30px;
+            text-align: left;
+            color: #d35400;
+        }
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 20px;
+        }
+        ul li {
+            background: #e9e9e9;
+            margin-bottom: 10px;
+            padding: 10px 15px;
+            border-radius: 5px;
+        }
+        ul li strong {
+            color: #d35400;
+        }
+        .race-section {
+            background-color: #fcfcfc;
+            border: 1px solid #eee;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 8px;
+        }
+        .race-section p {
+            margin-bottom: 10px;
+        }
+        .note {
+            font-style: italic;
+            color: #777;
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px dashed #ccc;
+        }
+
+        /* Styles for login form and sidebar sections */
+        .login-form, .sidebar-section, .image-gallery-section, .potions-section {
+            background-color: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+            border: 1px solid #eee;
+            margin-bottom: 20px; /* Space between sections within a sidebar */
+        }
+        .login-form h4, .sidebar-section h4, .image-gallery-section h4, .potions-section h4 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            color: #2c3e50;
+            text-align: center;
+        }
+        .login-form label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+        .login-form input {
+            width: calc(100% - 20px);
+            padding: 8px 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .login-form button {
+            background-color: #d35400;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1em;
+            transition: background-color 0.3s ease;
+        }
+        .login-form button:hover {
+            background-color: #e67e22;
+        }
+        .sidebar-section ul {
+            padding: 0;
+            list-style: none;
+        }
+        .sidebar-section li {
+            margin-bottom: 8px;
+        }
+        .sidebar-section a {
+            color: #2c3e50;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .sidebar-section a:hover {
+            color: #d35400;
+            text-decoration: underline;
+        }
+
+        /* Styles for image slots in the right sidebar */
+        .image-gallery-section h4 {
+            margin-bottom: 15px;
+        }
+        .image-slot {
+            width: 100%;
+            height: 120px;
+            background-color: #d8d8d8;
+            border: 1px dashed #aaa;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #666;
+            font-size: 0.9em;
+            font-style: italic;
+            box-sizing: border-box;
+        }
+        .image-slot:last-child {
+            margin-bottom: 0;
+        }
+
+        .image-slot img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+        
+        /* New styles for potions section */
+        .potions-section .potion-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .potions-section .potion-item:last-child {
+            margin-bottom: 0;
+        }
+        .potions-section .potion-image {
+            width: 80px;
+            height: 80px;
+            flex-shrink: 0;
+            border-radius: 5px;
+        }
+        .potions-section .potion-details {
+            flex-grow: 1;
+        }
+        .potions-section p {
+            margin: 0;
+            font-size: 1em;
+            font-weight: bold;
+            color: #333;
+        }
+        .potions-section .potion-value {
+            font-size: 0.9em;
+            color: #d35400;
+            font-style: italic;
+        }
+
+
+        /* --- RESPONSIVIDADE --- */
+        @media (max-width: 1200px) {
+            .content-wrapper {
+                flex-direction: column; /* Stacks columns on smaller screens */
+                align-items: center; /* Centers content when stacked */
+                margin: 10px auto;
+                padding-top: 10px;
+            }
+            .sidebar-left, .sidebar-right, .main-content-wrapper, .sidebar-right-container {
+                width: 100%; /* Full width for all sections */
+                max-width: 900px; /* Maintain max-width for main content */
+                padding-top: 0; /* Remove top padding when stacked */
+            }
+            .sidebar-right-container {
+                flex-direction: row; /* Keep right sidebars side-by-side if they fit */
+                flex-wrap: wrap; /* Allow them to wrap if too narrow */
+                justify-content: center; /* Center them */
+                gap: 10px;
+            }
+            .sidebar-right {
+                width: calc(50% - 10px); /* Two columns for right sidebars, with gap */
+            }
+            /* Adjust countdown timer for smaller screens */
+            #countdown-container {
+                margin: 10px auto;
+                width: 95%; /* Ocupa mais espaço em telas menores */
+            }
+            #countdown-timer {
+                gap: 10px;
+            }
+            #countdown-timer .time-number {
+                font-size: 2.2em; /* Smaller font for numbers */
+            }
+            .label {
+                font-size: 0.7em; /* Smaller font for labels */
+            }
+        }
+
+        @media (max-width: 600px) {
+            .sidebar-right {
+                width: 100%; /* Stack right sidebars on very small screens */
+            }
+            .main-content-wrapper, .login-form, .sidebar-section, .image-gallery-section, #countdown-container {
+                padding: 15px; /* Reduce padding on smaller screens */
+            }
+            h1 {
+                font-size: 2.5em;
+            }
+            h2 {
+                font-size: 1.8em;
+            }
+            h3 {
+                font-size: 1.3em;
+            }
+            #countdown-timer {
+                gap: 5px;
+            }
+            #countdown-timer .time-number {
+                font-size: 1.8em;
+            }
+            .label {
+                font-size: 0.6em;
+            }
+        }
+        /* --- FIM do CSS da página "Aventura em Eldoria" --- */
+
+        /* Algumas adaptações para a loja de armas e armaduras ficar melhor com o novo CSS */
+        .header {
+            background-color: #2c3e50; /* Usando a cor de cabeçalho do Eldoria */
+            color: #f4f4f4; /* Cor de texto do Eldoria */
+            border-bottom: 4px solid #d35400; /* Usando a cor de destaque do Eldoria */
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            color: #d35400; /* Cor de destaque do Eldoria */
+            text-shadow: none; /* Removendo a sombra para combinar com o novo estilo */
+            font-size: 3.5em;
+        }
+        .intro-text {
+            color: #f4f4f4; /* Cor de texto para o intro */
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .container {
+            background-color: #fff; /* Fundo do container agora é branco como o main-content-wrapper */
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid #eee;
+        }
+        .container h2 {
+            color: #2c3e50; /* Cor dos títulos do Eldoria */
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .container h3 {
+            color: #d35400; /* Cor de destaque do Eldoria */
+            font-size: 1.5em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            padding-left: 0; /* Remove o padding extra para ícones */
+            text-align: left;
+        }
+        .container h3::before {
+            content: none; /* Remove os ícones personalizados, se não combinarem */
+        }
+        .highlight {
+            color: #d35400; /* Usando o laranja de destaque do Eldoria */
+            font-weight: bold;
+        }
+        .tax-note {
+            background-color: #fcfcfc; /* Fundo mais claro */
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #d35400; /* Vermelho por laranja de destaque */
+            margin-top: 25px;
+            font-style: italic;
+            color: #333; /* Cor de texto mais escura */
+            text-align: center;
+        }
+        .tip {
+            background-color: #28a745; /* Um verde mais genérico, se o verde do Eldoria não for claro */
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 25px;
+            text-align: center;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        ul {
+            list-style-type: disc; /* Revertendo para marcadores de lista padrão */
+            padding-left: 20px;
+        }
+        ul li::before {
+            content: none; /* Removendo o marcador personalizado */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Lojas de Armas e Armaduras: Equipando Seu Herói!</h1>
+        <p class="intro-text">
+            Nas grandes cidades e vilarejos, você encontrará estabelecimentos dedicados à venda de equipamentos essenciais. As lojas de armas e armaduras, gerenciadas por NPCs (Personagens Não Jogáveis), são um pilar fundamental para qualquer aventureiro.
+        </p>
+    </div>
+
+    <div class="content-wrapper">
+        <article class="sidebar-left">
+            <div class="login-form">
+                <h4>Acesso de Aventureiro</h4>
+                <form action="#" method="post">
+                    <label for="email">E-mail:</label>
+                    <input type="email" id="email" name="email" required>
+
+                    <label for="password">Senha:</label>
+                    <input type="password" id="password" name="password" required>
+
+                    <button type="submit">Entrar em Eldoria</button>
+                </form>
+            </div>
+            <p style="text-align: center; margin-top: -10px; margin-bottom: 20px; font-size: 0.9em; color: #666;">
+                Ainda não é um aventureiro? <br><a href="#" style="color: #d35400; text-decoration: none;">Crie sua conta!</a>
+            </p>
+
+            <div class="sidebar-section">
+                <h4>Pagina Inicial</h4>
+                <ul>
+                    <li><a href="index.html">Pagina Inicial</a></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <h4>Explorando Eldoria</h4>
+                <ul>
+                    <li><a href="castelos.html">Castelos de Eldoria</a></li>
+                    <li><a href="">Cidades e Vilarejos</a></li>
+                    <li><a href="#">Ruínas Antigas</a></li>
+                    <li><a href="#">Locais Mágicos</a></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <h4>Rank de raças e classes</h4>
+                <ul>
+                    <li><a href="rank.html">Rankings</a></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <h4>Mercado do Aventureiro</h4>
+                <ul>
+                    <li><a href="loja de arma e armaduras.html">Loja de armas e armaduras</a></li>
+                    <li><a href="loja_pocoes_itens.html">Loja de Poções e Itens</a></li>
+                    <li><a href="mercadores_raros.html">Mercadores Raros</a></li>
+                    <li><a href="ferreiros_artesaos.html">Ferreiros e Artesãos</a></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <h4>Guia de Monstros</h4>
+                <ul>
+                <ul>
+                    <li><a href="#">Monstros (Nível 1-80)</a></li>
+                    <li><a href="boss lvl99+.html">Chefes Lendários (99+)</a></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <h4>Mapas de Eldoria</h4>
+                <ul>
+                    <li><a href="mapas.html">Mapas de Eldoria</a></li>
+                </ul>
+            </div>
+
+
+            <div class="sidebar-section">
+                <h4>Feedback e Suporte</h4>
+                <ul>
+                    <li><a href="suporte.html">Feedback e Suporte</a></li>
+                </ul>
+            </div>
+        </article>
+
+        <div class="main-content-wrapper">
+            <h2>Adquirindo Seu Equipamento</h2>
+            <p>Ao contrário dos itens craftados pelos Anões, que exigem materiais específicos e tempo, as lojas de NPCs oferecem uma maneira direta e rápida de se equipar.</p>
+
+            <h3>Opções de Pagamento e Troca</h3>
+            <ul>
+                <li><span class="highlight">Ouro:</span> A moeda universal do reino. Ouro é sempre bem-vindo para adquirir a maioria dos itens.</li>
+                <li><span class="highlight">Diamantes:</span> Para equipamentos mais raros e poderosos, os diamantes são a moeda preferencial. Eles indicam o valor excepcional do item.</li>
+                <li><span class="highlight">Materiais Correspondentes:</span> Alguns ferreiros podem aceitar materiais brutos (como minérios específicos, couros raros ou essências) como parte do pagamento ou até mesmo em troca do item final. Isso permite que você use os recursos que coletou em suas aventuras.</li>
+            </ul>
+
+            <div class="tax-note">
+                <p>
+                    **ATENÇÃO:** As lojas de NPCs operam com uma <span class="highlight">taxa de 25%</span> sobre o valor do item. Isso se deve à conveniência de ter o item pronto para uso, sem a necessidade de buscar um crafter.
+                </p>
+            </div>
+
+            <h2>Vantagens para o Aventureiro Iniciante</h2>
+            <h3>Comece Sua Jornada Sem Complicações</h3>
+            <p>Para um jogador que está apenas começando sua aventura, as lojas de armas e armaduras são uma solução <span class="highlight">extremamente viável e prática</span> para se equipar.</p>
+            <ul>
+                <li>**Acessibilidade:** Não é preciso depender de outros jogadores (os Crafters Anões) ou de receitas e materiais complexos. Você compra o item e já pode usá-lo.</li>
+                <li>**Rapidez:** Obtenha seu equipamento instantaneamente, permitindo que você retorne à ação e à exploração rapidamente.</li>
+                <li>**Variedade Básica:** As lojas oferecem uma boa gama de armas e armaduras iniciais a intermediárias, adequadas para os desafios das primeiras zonas e masmorras.</li>
+            </ul>
+            <div class="tip">
+                **Dica de Aventureiro:** Embora a taxa exista, a facilidade de acesso a um bom equipamento inicial nas lojas de NPC supera o custo para quem busca um começo sem obstáculos!
+            </div>
+        </div>
+
+        <article class="sidebar-right-container">
+            <div class="sidebar-right">
+                <div class="potions-section">
+                    <h4>Poções do Alquimista</h4>
+                    <div class="potion-item">
+                        <img src="./Imagens/vermelho.png" alt="Poção Vermelha" class="potion-image">
+                        <div class="potion-details">
+                            <p>Poção Vermelha</p>
+                            <span class="potion-value">Valor: [ESPAÇO PARA O VALOR]</span>
+                        </div>
+                    </div>
+                    <div class="potion-item">
+                        <img src="./Imagens/azul.png" alt="Poção Azul" class="potion-image">
+                        <div class="potion-details">
+                            <p>Poção Azul</p>       
+                            <span class="potion-value">Val<Img src="" or: [ESPAÇO PARA O VALOR]</span>
+                        </div>
+                    </div>
+                    <div class="potion-item">
+                        <img src="./Imagens/amarelo.png" alt="Poção Amarela" class="potion-image">
+                        <div class="potion-details">
+                            <p>Poção Amarela</p>
+                            <span class="potion-value">Valor: [ESPAÇO PARA O VALOR]</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="sidebar-right">
+                <div class="image-gallery-section">
+                    <h4>Galeria de Armas</h4>
+                    <div class="image-slot">
+                        <img src="https://i.imgur.com/example_sword.jpg" alt="Espada Rúnica">
+                    </div>
+                    <div class="image-slot">
+                        <img src="https://i.imgur.com/example_bow.jpg" alt="Arco Élfico">
+                    </div>
+                    <div class="image-slot">
+                        <img src="https://i.imgur.com/example_staff.jpg" alt="Cajado de Mago">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="sidebar-right">
+                <div class="image-gallery-section">
+                    <h4>Galeria de Armaduras</h4>
+                    <div class="image-slot">
+                        <img src="https://i.imgur.com/example_plate_armor.jpg" alt="Armadura de Placas">
+                    </div>
+                    <div class="image-slot">
+                        <img src="https://i.imgur.com/example_leather_armor.jpg" alt="Armadura de Couro">
+                    </div>
+                    <div class="image-slot">
+                        <img src="https://i.imgur.com/example_robe.jpg" alt="Túnica de Mago">
+                    </div>
+                </div>
+            </div>
+        </article>
+    </div>
+
+</body>
+</html> 

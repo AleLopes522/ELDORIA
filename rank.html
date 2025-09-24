@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>As Ruínas Antigas: Eco de uma Era Esquecida</title>
+    <style>
+        /* --- CSS PRINCIPAL DO TEMA "AVENTURA EM ELDORIA" --- */
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 20px;
+            background-color: #f4f4f4; /* Fundo claro do tema Eldoria */
+            color: #333; /* Texto escuro do tema Eldoria */
+            display: block;
+        }
+
+        /* Novo wrapper para o conteúdo principal e sidebars */
+        .content-wrapper {
+            display: flex;
+            gap: 20px; /* Espaço entre as colunas */
+            justify-content: center; /* Centraliza o conteúdo horizontalmente */
+            align-items: flex-start; /* Alinha o conteúdo ao topo */
+            max-width: 1400px; /* Limita a largura total do conteúdo */
+            margin: 0 auto; /* Centraliza o wrapper */
+            padding-top: 20px; /* Espaço entre o cronômetro e o conteúdo */
+        }
+
+        .sidebar-left, .sidebar-right {
+            flex-shrink: 0;
+            width: 280px;
+        }
+        .main-content-wrapper {
+            flex-grow: 1;
+            max-width: 900px;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .sidebar-right-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            flex-shrink: 0;
+            width: 280px;
+        }
+        h1, h2, h3 {
+            color: #2c3e50; /* Cor dos cabeçalhos do tema Eldoria */
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        h2 {
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+            margin-top: 40px;
+        }
+        h3 {
+            font-size: 1.5em;
+            margin-top: 30px;
+            text-align: left;
+            color: #d35400; /* Cor de destaque do tema Eldoria */
+        }
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        ul {
+            list-style: none; /* Removendo qualquer marcador de lista padrão ou personalizado */
+            padding: 0;
+            margin-bottom: 20px;
+        }
+        ul li {
+            background: #e9e9e9;
+            margin-bottom: 10px;
+            padding: 10px 15px;
+            border-radius: 5px;
+            /* Removendo propriedades relacionadas ao marcador personalizado */
+            position: relative; /* Mantido caso queira adicionar algo no futuro */
+            padding-left: 15px; /* Ajustado para remover o espaço do marcador */
+        }
+        ul li::before {
+            content: none; /* REMOVIDO: Isso remove a "estrelinha" */
+        }
+        ul li strong {
+            color: #d35400; /* Cor de destaque do tema Eldoria */
+        }
+        .race-section {
+            background-color: #fcfcfc;
+            border: 1px solid #eee;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 8px;
+        }
+        .race-section p {
+            margin-bottom: 10px;
+        }
+        .note {
+            font-style: italic;
+            color: #777;
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px dashed #ccc;
+        }
+
+        /* Styles for login form and sidebar sections */
+        .login-form, .sidebar-section, .image-gallery-section {
+            background-color: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+            border: 1px solid #eee;
+            margin-bottom: 20px;
+        }
+        .login-form h4, .sidebar-section h4, .image-gallery-section h4 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            color: #2c3e50;
+            text-align: center;
+        }
+        .login-form label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+        .login-form input {
+            width: calc(100% - 20px);
+            padding: 8px 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .login-form button {
+            background-color: #d35400;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1em;
+            transition: background-color 0.3s ease;
+        }
+        .login-form button:hover {
+            background-color: #e67e22;
+        }
+        .sidebar-section ul {
+            padding: 0;
+            list-style: none;
+        }
+        .sidebar-section li {
+            margin-bottom: 8px;
+        }
+        .sidebar-section a {
+            color: #2c3e50;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .sidebar-section a:hover {
+            color: #d35400;
+            text-decoration: underline;
+        }
+
+        /* Styles for image slots in the right sidebar */
+        .image-gallery-section h4 {
+            margin-bottom: 15px;
+        }
+        .image-slot {
+            width: 100%;
+            height: 120px;
+            background-color: #d8d8d8;
+            border: 1px dashed #aaa;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #666;
+            font-size: 0.9em;
+            font-style: italic;
+            box-sizing: border-box;
+        }
+        .image-slot:last-child {
+            margin-bottom: 0;
+        }
+
+        .image-slot img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        /* --- RESPONSIVIDADE --- */
+        @media (max-width: 1200px) {
+            .content-wrapper {
+                flex-direction: column;
+                align-items: center;
+                margin: 10px auto;
+                padding-top: 10px;
+            }
+            .sidebar-left, .sidebar-right, .main-content-wrapper, .sidebar-right-container {
+                width: 100%;
+                max-width: 900px;
+                padding-top: 0;
+            }
+            .sidebar-right-container {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+            }
+            .sidebar-right {
+                width: calc(50% - 10px);
+            }
+            #countdown-container {
+                margin: 10px auto;
+                width: 95%;
+            }
+            #countdown-timer {
+                gap: 10px;
+                padding: 15px 25px; /* Adjust padding for smaller screens */
+            }
+            #countdown-timer .time-number {
+                font-size: 2.2em;
+            }
+            .label {
+                font-size: 0.7em;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .sidebar-right {
+                width: 100%;
+            }
+            .main-content-wrapper, .login-form, .sidebar-section, .image-gallery-section, #countdown-container {
+                padding: 15px;
+            }
+            h1 {
+                font-size: 2.5em;
+            }
+            h2 {
+                font-size: 1.8em;
+            }
+            h3 {
+                font-size: 1.3em;
+            }
+            #countdown-timer {
+                gap: 5px;
+            }
+            #countdown-timer .time-number {
+                font-size: 1.8em;
+            }
+            .label {
+                font-size: 0.6em;
+            }
+        }
+        /* --- FIM DO CSS PRINCIPAL DO TEMA "AVENTURA EM ELDORIA" --- */
+
+        /* --- ESTILOS DO CRONÔMETRO (ADAPTADO AO TEMA ELDORIA) --- */
+        #countdown-container {
+            text-align: center;
+            padding: 15px 0;
+            margin-bottom: 30px;
+            background-color: #2c3e50;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            border: 1px solid #34495e;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            width: 90%;
+        }
+        #countdown-container h4 {
+            color: #f4f4f4;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+        #countdown-timer {
+            display: inline-flex;
+            gap: 25px;
+            align-items: flex-end;
+            background-color: transparent;
+            padding: 0;
+            border-radius: 0;
+            border: none;
+            box-shadow: none;
+            font-family: Arial, sans-serif;
+        }
+        #countdown-timer > div {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 65px;
+        }
+        #countdown-timer .time-number {
+            font-size: 3em;
+            color: #d35400;
+            text-shadow: 0 0 8px rgba(211, 84, 0, 0.5);
+            line-height: 1;
+        }
+        .label {
+            font-size: 0.85em;
+            color: #f4f4f4;
+            margin-top: 5px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        /* --- ESTILOS ESPECÍFICOS DAS RUÍNAS ANTIGAS (ADAPTADO AO TEMA ELDORIA) --- */
+        h1 {
+            color: #d35400;
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 3em;
+            text-shadow: none;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid #eee;
+        }
+        .container h2 {
+            color: #2c3e50;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+            margin-top: 40px;
+            font-size: 2em;
+        }
+        .container h3 {
+            color: #d35400;
+            font-size: 1.5em;
+            margin-top: 30px;
+            text-align: left;
+        }
+        /* Apenas um ajuste para a lista principal, se necessário, já que removemos o ::before */
+        .container ul {
+            padding-left: 20px; /* Adicionando um padding esquerdo para recuo, já que o marcador foi removido */
+            list-style: none; /* Garante que não apareça nenhum marcador padrão */
+        }
+        .drop-rate {
+            color: #d35400;
+            font-weight: bold;
+            display: block;
+            text-align: center;
+            background-color: #fcfcfc;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #d35400;
+            margin-top: 25px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .item-rarity {
+            font-style: italic;
+            color: #28a745;
+            font-weight: bold;
+        }
+        strong {
+            color: #333;
+        }
+        p span {
+            color: inherit;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="countdown-container">
+        <div id="countdown-timer">
+            <div><span id="days" class="time-number">00</span><div class="label">Dias</div></div>
+            <div><span id="hours" class="time-number">00</span><div class="label">Horas</div></div>
+            <div><span id="minutes" class="time-number">00</span><div class="label">Minutos</div></div>
+            <div><span id="seconds" class="time-number">00</span><div class="label">Segundos</div></div>
+        </div>
+    </div>
+
+    <h1>As Ruínas Antigas: Eco de uma Era Esquecida</h1>
+
+    <div class="content-wrapper">
+        <article class="sidebar-left">
+            <div class="login-form">
+                <h4>Acesso de Aventureiro</h4>
+                <form action="#" method="post">
+                    <label for="email">E-mail:</label>
+                    <input type="email" id="email" name="email" required>
+
+                    <label for="password">Senha:</label>
+                    <input type="password" id="password" name="password" required>
+
+                    <button type="submit">Entrar em Eldoria</button>
+                </form>
+            </div>
+            <p style="text-align: center; margin-top: -10px; margin-bottom: 20px; font-size: 0.9em; color: #666;">
+                Ainda não é um aventureiro? <br><a href="#" style="color: #d35400; text-decoration: none;">Crie sua conta!</a>
+            </p>
+
+            <div class="sidebar-section">
+
+            <div class="sidebar-section">
+                <h4>Pagina Inicial</h4>
+                <ul>
+                    <li><a href="index.html">Pagina Inicial</a></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <h4>Explorando Eldoria</h4>
+                <ul>
+                    <li><a href="castelos.html">Castelos de Eldoria</a></li>
+                    <li><a href="">Cidades e Vilarejos</a></li>
+                    <li><a href="#">Ruínas Antigas</a></li>
+                    <li><a href="#">Locais Mágicos</a></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <h4>Rank de raças e classes</h4>
+                <ul>
+                    <li><a href="rank.html">Rankings</a></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <h4>Mercado do Aventureiro</h4>
+                <ul>
+                    <li><a href="loja de arma e armaduras.html">Loja de armas e armaduras</a></li>
+                    <li><a href="loja_pocoes_itens.html">Loja de Poções e Itens</a></li>
+                    <li><a href="mercadores_raros.html">Mercadores Raros</a></li>
+                    <li><a href="ferreiros_artesaos.html">Ferreiros e Artesãos</a></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <h4>Guia de Monstros</h4>
+                <ul>
+                <ul>
+                    <li><a href="#">Monstros (Nível 1-80)</a></li>
+                    <li><a href="boss lvl99+.html">Chefes Lendários (99+)</a></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <h4>Mapas de Eldoria</h4>
+                <ul>
+                    <li><a href="mapas.html">Mapas de Eldoria</a></li>
+                </ul>
+            </div>
+
+
+            <div class="sidebar-section">
+                <h4>Feedback e Suporte</h4>
+                <ul>
+                    <li><a href="suporte.html">Feedback e Suporte</a></li>
+                </ul>
+            </div>
+        </article>
+
+        <div class="main-content-wrapper">
+            <div class="container" style="box-shadow: none; border: none; padding: 0; background-color: transparent;">
+                <p>Nas profundezas das Terras Murmurantes, jazem as <span style="color: #d35400; font-weight: bold;">Ruínas Antigas</span>, um labirinto esquecido de pedra e mistérios. Dizem que este lugar foi o berço de uma civilização poderosa, consumida por uma catástrofe misteriosa. Hoje, é um covil para criaturas ancestrais e um tesouro para aqueles corajosos o suficiente para enfrentar seus desafios. A cada passo, o ar pesado de magia e decadência lembra os aventureiros da sua longa e perigosa história.</p>
+            </div>
+
+            <div class="container">
+                <h2>Os Guardiões das Ruínas</h2>
+
+                <h3>Espectro Ancião</h3>
+                <p>Espíritos atormentados dos antigos habitantes, presos entre os mundos. Podem atravessar paredes e são imunes a muitos ataques físicos.</p>
+                <ul>
+                    <li><strong>Nível:</strong> 30-35</li>
+                    <li><strong>Vida:</strong> Média</li>
+                    <li><strong>Ataques:</strong>
+                        <ul>
+                            <li><span class="highlight">Toque Fantasmagórico:</span> Causa dano mágico e tem chance de drenar mana.</li>
+                            <li><span class="highlight">Grito do Lamento:</span> Atordoa inimigos próximos por um curto período.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Defesas:</strong>
+                        <ul>
+                            <li><span class="highlight">Intangibilidade:</span> Alta resistência a dano físico.</li>
+                            <li><span class="highlight">Imunidade a Doenças e Venenos.</span></li>
+                        </ul>
+                    </li>
+                    <li><strong>Drops Notáveis:</strong>
+                        <ul>
+                            <li><span class="item-rarity">Comum:</span> Fragmento Etéreo (25% de chance) - Material para encantamentos menores.</li>
+                            <li><span class="item-rarity">Raro:</span> Manto da Névoa (5% de chance) - Armadura leve com bônus de agilidade e evasão.</li>
+                            <li><span class="item-rarity">Muito Raro:</span> Orbe do Vazio (0.5% de chance) - Item mágico que invoca uma pequena sombra para lutar ao seu lado por tempo limitado.</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <h3>Guardião de Pedra</h3>
+                <p>Golems elementais construídos com a própria rocha das ruínas, despertados pela presença de intrusos. Lentos, mas incrivelmente resistentes.</p>
+                <ul>
+                    <li><strong>Nível:</strong> 40-45</li>
+                    <li><strong>Vida:</strong> Alta</li>
+                    <li><strong>Ataques:</strong>
+                        <ul>
+                            <li><span class="highlight">Punho de Rocha:</span> Ataque físico pesado que pode quebrar armaduras.</li>
+                            <li><span class="highlight">Terremoto Menor:</span> Causa dano em área e pode derrubar inimigos.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Defesas:</strong>
+                        <ul>
+                            <li><span class="highlight">Pele de Rocha:</span> Resistência massiva a dano físico.</li>
+                            <li><span class="highlight">Imunidade a efeitos de controle de movimento.</span></li>
+                        </ul>
+                    </li>
+                    <li><strong>Drops Notáveis:</strong>
+                        <ul>
+                            <li><span class="item-rarity">Comum:</span> Rocha Elemental (30% de chance) - Material de forja para armaduras pesadas.</li>
+                            <li><span class="item-rarity">Raro:</span> Martelo de Pedra Esmagadora (3% de chance) - Arma de duas mãos com alto dano e chance de atordoar.</li>
+                            <li><span class="item-rarity">Muito Raro:</span> Placa do Titã Adormecido (0.3% de chance) - Armadura pesada lendária com grande bônus de vitalidade e defesa.</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <h3>Arauto da Decadência (Chefe)</h3>
+                <p>Uma abominação antiga, resultado da corrupção mágica que assola as ruínas. É o guardião mais poderoso, protegendo os segredos mais profundos.</p>
+                <ul>
+                    <li><strong>Nível:</strong> 50+</li>
+                    <li><strong>Vida:</strong> Extremamente Alta</li>
+                    <li><strong>Ataques:</strong>
+                        <ul>
+                            <li><span class="highlight">Poder Necrótico:</span> Dispara rajadas de energia sombria que causam dano mágico contínuo.</li>
+                            <li><span class="highlight">Invocação de Corpos:</span> Ressuscita Espectros Anciãos e pequenos Guardiões de Pedra para ajudá-lo.</li>
+                            <li><span class="highlight">Maldição do Esquecimento:</span> Aplica um debuff que reduz drasticamente as defesas do alvo.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Defesas:</strong>
+                        <ul>
+                            <li><span class="highlight">Aura de Decomposição:</span> Drena vida de inimigos próximos.</li>
+                            <li><span class="highlight">Resistência a todas as formas de dano.</span></li>
+                        </ul>
+                    </li>
+                    <li><strong>Drops Notáveis:</strong>
+                        <ul>
+                            <li><span class="item-rarity">Comum:</span> Essência Corrompida (50% de chance) - Material raro para criação de poções e venenos.</li>
+                            <li><span class="item-rarity">Raro:</span> Cajado do Arauto (10% de chance) - Arma mágica que amplifica feitiços de necromancia.</li>
+                            <li><span class="item-rarity">Épico:</span> Armadura da Eternidade Esquecida (1% de chance) - Armadura de classe pesada ou média (conforme a sorte) com bônus para todos os atributos e regeneração de vida.</li>
+                            <li><span class="item-rarity">Lendário:</span> Amuleto do Eco Ancestral (0.1% de chance) - Aumenta significativamente a chance de encontrar itens raros em qualquer lugar do mundo. Um item verdadeiramente cobiçado.</li>
+                        </ul>
+                    </li>
+                </ul>
+                <p class="drop-rate"><strong>Lembre-se:</strong> Itens mais raros têm uma taxa de drop extremamente baixa. Matar o monstro mais forte aumenta suas chances, mas a sorte ainda é um fator crucial!</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- INÍCIO DO CÓDIGO DO CRONÔMETRO ---
+
+        // Defina a data final do cronômetro aqui.
+        // Formato: "NomeDoMês Dia, Ano HH:MM:SS" (Ex: "Dec 31, 2024 23:59:59")
+        // Este exemplo conta até 30 dias a partir de hoje.
+        const futureDate = new Date();
+        futureDate.setDate(futureDate.getDate() + 30);
+        const countDownDate = futureDate.getTime();
+
+        // Atualiza o cronômetro a cada 1 segundo
+        const x = setInterval(function() {
+
+            // Pega a data e hora de hoje
+            const now = new Date().getTime();
+
+            // Encontra a distância entre agora e a data final
+            const distance = countDownDate - now;
+
+            // Cálculos de tempo para dias, horas, minutos e segundos
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // Adiciona um zero à esquerda se o número for menor que 10 para manter o formato
+            const formatTime = (num) => String(num).padStart(2, '0');
+
+            // Exibe o resultado nos elementos com os respectivos IDs
+            document.getElementById("days").innerHTML = formatTime(days);
+            document.getElementById("hours").innerHTML = formatTime(hours);
+            document.getElementById("minutes").innerHTML = formatTime(minutes);
+            document.getElementById("seconds").innerHTML = formatTime(seconds);
+
+            // Se o cronômetro zerar, exibe uma mensagem
+            if (distance < 0) {
+                clearInterval(x);
+                document.getElementById("countdown-timer").innerHTML = `<div class="label" style="font-size: 1.5em; color: #d35400;">O TEMPO ACABOU</div>`;
+            }
+        }, 1000);
+
+        // --- FIM DO CÓDIGO DO CRONÔMETRO ---
+    </script>
+
+</body>
+</html>

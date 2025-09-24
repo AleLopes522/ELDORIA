@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chefes Lendários - Aventura em Eldoria</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 20px;
+            background-color: #f4f4f4;
+            color: #333;
+            display: flex; /* Use flexbox for the main layout */
+            gap: 20px; /* Space between main columns */
+            justify-content: center; /* Center content horizontally */
+            align-items: flex-start; /* Align content to the top */
+        }
+        .sidebar-left, .sidebar-right {
+            flex-shrink: 0; /* Prevent sidebars from shrinking */
+            width: 280px; /* Fixed width for sidebars */
+            padding-top: 20px; /* Top padding to align with main content */
+        }
+        .main-content-wrapper {
+            flex-grow: 1; /* Allow main content to take remaining space */
+            max-width: 900px;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .sidebar-right-container { /* New container for the right sidebars */
+            display: flex;
+            flex-direction: column; /* Stack right sidebars vertically */
+            gap: 20px; /* Space between the right sidebars */
+            flex-shrink: 0;
+            width: 280px; /* Same width as sidebar-left for consistency */
+            padding-top: 20px; /* Align with main content */
+        }
+        h1, h2, h3 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        h2 {
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+            margin-top: 40px;
+        }
+        h3 {
+            font-size: 1.5em;
+            margin-top: 30px;
+            text-align: left;
+            color: #d35400;
+        }
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 20px;
+        }
+        ul li {
+            background: #e9e9e9;
+            margin-bottom: 10px;
+            padding: 10px 15px;
+            border-radius: 5px;
+        }
+        /* Estilo para listas aninhadas */
+        ul li ul {
+            margin-top: 10px;
+            margin-bottom: 0;
+        }
+        ul li ul li {
+            background: #fdfdfd;
+            border-left: 3px solid #d35400;
+        }
+        ul li strong {
+            color: #d35400;
+        }
+        .race-section {
+            background-color: #fcfcfc;
+            border: 1px solid #eee;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 8px;
+        }
+        .race-section p {
+            margin-bottom: 10px;
+        }
+        .note {
+            font-style: italic;
+            color: #777;
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px dashed #ccc;
+        }
+
+        /* Styles for login form and sidebar sections */
+        .login-form, .sidebar-section, .image-gallery-section {
+            background-color: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+            border: 1px solid #eee;
+            margin-bottom: 20px; /* Space between sections within a sidebar */
+        }
+        .login-form h4, .sidebar-section h4, .image-gallery-section h4 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            color: #2c3e50;
+            text-align: center;
+        }
+        .login-form label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+        .login-form input[type="email"],
+        .login-form input[type="password"] {
+            width: calc(100% - 20px);
+            padding: 8px 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .login-form button {
+            background-color: #d35400;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1em;
+            transition: background-color 0.3s ease;
+        }
+        .login-form button:hover {
+            background-color: #e67e22;
+        }
+        .sidebar-section ul {
+            padding: 0;
+            list-style: none;
+        }
+        .sidebar-section li {
+            margin-bottom: 8px;
+        }
+        .sidebar-section a {
+            color: #2c3e50;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .sidebar-section a:hover {
+            color: #d35400;
+            text-decoration: underline;
+        }
+
+        /* Styles for image slots in the right sidebar */
+        .image-gallery-section h4 {
+            margin-bottom: 15px;
+        }
+        .image-slot {
+            width: 100%;
+            height: 120px;
+            background-color: #d8d8d8;
+            border: 1px dashed #aaa;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #666;
+            font-size: 0.9em;
+            font-style: italic;
+            box-sizing: border-box;
+        }
+        .image-slot:last-child {
+            margin-bottom: 0;
+        }
+
+        .image-slot img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <article class="sidebar-left">
+        <div class="login-form">
+            <h4>Acesso de Aventureiro</h4>
+            <form action="#" method="post">
+                <label for="email">E-mail:</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="password">Senha:</label>
+                <input type="password" id="password" name="password" required>
+
+                <button type="submit">Entrar em Eldoria</button>
+            </form>
+        </div>
+        <p style="text-align: center; margin-top: -10px; margin-bottom: 20px; font-size: 0.9em; color: #666;">
+            Ainda não é um aventureiro? <br><a href="#" style="color: #d35400; text-decoration: none;">Crie sua conta!</a>
+        </p>
+
+
+            <div class="sidebar-section">
+                <h4>Pagina Inicial</h4>
+                <ul>
+                    <li><a href="index.html">Pagina Inicial</a></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <h4>Explorando Eldoria</h4>
+                <ul>
+                    <li><a href="castelos.html">Castelos de Eldoria</a></li>
+                    <li><a href="">Cidades e Vilarejos</a></li>
+                    <li><a href="#">Ruínas Antigas</a></li>
+                    <li><a href="#">Locais Mágicos</a></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <h4>Rank de raças e classes</h4>
+                <ul>
+                    <li><a href="rank.html">Rankings</a></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <h4>Mercado do Aventureiro</h4>
+                <ul>
+                    <li><a href="loja de arma e armaduras.html">Loja de armas e armaduras</a></li>
+                    <li><a href="loja_pocoes_itens.html">Loja de Poções e Itens</a></li>
+                    <li><a href="mercadores_raros.html">Mercadores Raros</a></li>
+                    <li><a href="ferreiros_artesaos.html">Ferreiros e Artesãos</a></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <h4>Guia de Monstros</h4>
+                <ul>
+                <ul>
+                    <li><a href="#">Monstros (Nível 1-80)</a></li>
+                    <li><a href="boss lvl99+.html">Chefes Lendários (99+)</a></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <h4>Mapas de Eldoria</h4>
+                <ul>
+                    <li><a href="mapas.html">Mapas de Eldoria</a></li>
+                </ul>
+            </div>
+
+
+            <div class="sidebar-section">
+                <h4>Feedback e Suporte</h4>
+                <ul>
+                    <li><a href="suporte.html">Feedback e Suporte</a></li>
+                </ul>
+            </div>
+        </article>
+
+    <div class="main-content-wrapper">
+        
+        <h2 id="chefes-lendarios">Chefes Lendários: O Desafio Supremo (Nível 99+)</h2>
+        <p>Prepare-se para mergulhar nos desafios mais épicos que o mundo pode oferecer! Quando você atingir o <strong>nível 99+</strong>, os inimigos que encontrará não são apenas monstros, mas verdadeiras lendas, cada um com habilidades e histórias que testarão seus limites. Derrotá-los exigirá estratégia, trabalho em equipe e, acima de tudo, coragem.</p>
+
+        <div class="race-section">
+            <h3>Dragão Vermelho Ancião (Ignis, o Flamejante)</h3>
+            <p>Este não é apenas um dragão, mas uma <strong>força da natureza</strong>. Ignis reside nas profundezas de vulcões ativos, onde seu calor é tão intenso que molda a própria pedra ao seu redor. Sua escama é como uma fortaleza de adamantio, e seu hálito incandescente pode derreter o mais resistente dos metais.</p>
+            <ul>
+                <li><strong>Vida:</strong> Imensurável.</li>
+                <li><strong>Ataques:</strong>
+                    <ul>
+                        <li><strong>Hálito Flamejante:</strong> Um cone de fogo que incinerará qualquer um em seu caminho, causando dano massivo e dano de queimadura contínuo.</li>
+                        <li><strong>Garra Esmagadora:</strong> Ataque físico brutal que pode estraçalhar armaduras e causar atordoamento.</li>
+                        <li><strong>Chuva de Meteoros:</strong> Invoca meteoros flamejantes do céu, atingindo grandes áreas com dano explosivo.</li>
+                        <li><strong>Fúria Dracônica:</strong> Entra em um estado de fúria, aumentando todos os seus ataques e velocidade, enquanto cria ondas de choque de calor.</li>
+                    </ul>
+                </li>
+                <li><strong>Defesas:</strong>
+                    <ul>
+                        <li><strong>Pele Dracônica:</strong> Imunidade a dano de fogo e altíssima resistência a dano físico e mágico.</li>
+                        <li><strong>Voo Imponente:</strong> Dificulta ataques corpo a corpo e permite que ele reorganize o campo de batalha.</li>
+                        <li><strong>Aura de Calor Extremo:</strong> Causa dano contínuo a todos os inimigos próximos.</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="race-section">
+            <h3>Anjo Negro Caído (Azrael, o Arauto da Ruína)</h3>
+            <p>Outrora um ser de luz, Azrael foi corrompido pelas trevas e agora serve como um arauto da desgraça. Suas <strong>asas negras</strong> absorvem a luz, e sua espada é forjada da própria escuridão. Ele reside em picos montanhosos amaldiçoados ou catedrais em ruínas, onde seu desespero ecoa.</p>
+            <ul>
+                <li><strong>Vida:</strong> Muito Alta.</li>
+                <li><strong>Ataques:</strong>
+                    <ul>
+                        <li><strong>Lâmina da Sombra:</strong> Ataque físico mágico que ignora defesas e tem chance de causar cegueira.</li>
+                        <li><strong>Explosão Crepuscular:</strong> Libera uma onda de energia sombria que causa dano em área e pode silenciar habilidades mágicas.</li>
+                        <li><strong>Correntes do Destino:</strong> Prende o alvo mais distante, puxando-o e causando dano contínuo.</li>
+                        <li><strong>Maldição da Desesperança:</strong> Debuffa os inimigos, reduzindo drasticamente seus ataques e defesas.</li>
+                    </ul>
+                </li>
+                <li><strong>Defesas:</strong>
+                    <ul>
+                        <li><strong>Manto das Sombras:</strong> Alta evasão a ataques físicos e resistência a dano mágico.</li>
+                        <li><strong>Regeneração Sombria:</strong> Recupera vida rapidamente quando em ambientes de baixa luminosidade.</li>
+                        <li><strong>Aura de Medo:</strong> Reduz a moral e as estatísticas dos inimigos próximos.</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <div class="race-section">
+            <h3>Aranha Enorme Rainha (Arachnia, a Tecelã do Terror)</h3>
+            <p>Uma criatura ancestral que habita as mais profundas cavernas e florestas densas. Arachnia é a <strong>mãe de inúmeras gerações de aranhas</strong> e uma mestra na arte da armadilha. Seu corpo gigantesco é coberto por uma quitina impenetrável e seus venenos são lendários.</p>
+            <ul>
+                <li><strong>Vida:</strong> Muito Alta.</li>
+                <li><strong>Ataques:</strong>
+                    <ul>
+                        <li><strong>Picada Venenosa:</strong> Causa dano massivo e aplica um veneno letal que drena vida e paralisa.</li>
+                        <li><strong>Teia Pegajosa:</strong> Lança redes gigantes que imobilizam e prendem múltiplos alvos.</li>
+                        <li><strong>Chuva de Filhotes:</strong> Invoca uma horda de aranhas menores para sobrecarregar os inimigos.</li>
+                        <li><strong>Salto Esmagador:</strong> Pula sobre os inimigos, causando dano em área e derrubando-os.</li>
+                    </ul>
+                </li>
+                <li><strong>Defesas:</strong>
+                    <ul>
+                        <li><strong>Carapaça Quitinosa:</strong> Altíssima resistência a dano físico perfurante e cortante.</li>
+                        <li><strong>Mestre da Camuflagem:</strong> Consegue se esconder em seu ambiente, dificultando ser alvo.</li>
+                        <li><strong>Imunidade a Venenos:</strong> Completamente imune a todos os tipos de veneno.</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <div class="race-section">
+            <h3>Fantasma de uma Deusa Nórdica (Valquíria Desalmada, Helaion)</h3>
+            <p>Um espírito atormentado de uma antiga deusa da guerra ou da morte nórdica, aprisionada em um plano etéreo. Helaion busca vingança por sua queda e manifesta sua ira com <strong>trovões, gelo e ventos cortantes</strong>. Ela pode ser encontrada em ruínas de templos nórdicos ou em campos de batalha ancestrais.</p>
+            <ul>
+                <li><strong>Vida:</strong> Média (mas com alta resistência etérea).</li>
+                <li><strong>Ataques:</strong>
+                    <ul>
+                        <li><strong>Tempestade Gélida:</strong> Cria uma tempestade de gelo que congela e causa dano contínuo em área.</li>
+                        <li><strong>Descarga Trovejante:</strong> Libera raios potentes que atingem múltiplos alvos, causando dano elétrico e atordoamento.</li>
+                        <li><strong>Lâmina Espiritual:</strong> Manifesta uma espada espectral que causa dano mágico e ignora parte das defesas.</li>
+                        <li><strong>Grito da Valquíria:</strong> Emite um grito ensurdecedor que pode aterrorizar e silenciar inimigos.</li>
+                    </ul>
+                </li>
+                <li><strong>Defesas:</strong>
+                    <ul>
+                        <li><strong>Forma Etérea:</strong> Imune a ataques físicos não mágicos e alta resistência a dano mágico.</li>
+                        <li><strong>Aura Gélida:</strong> Causa lentidão e dano de frio a inimigos próximos.</li>
+                        <li><strong>Teletransporte Espiritual:</strong> Desaparece e reaparece em outro local, desorientando os inimigos.</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <div class="race-section">
+            <h3>Formiga Surreal (Formicador, o Construtor de Realidades)</h3>
+            <p>Esta não é uma formiga comum. O Formicador é uma <strong>anomalia dimensional</strong>, uma criatura que pode distorcer a realidade ao seu redor. Seu formigueiro é uma dimensão à parte, um labirinto de paradoxos e ilusões. Seus ataques manipulam a mente e a percepção dos inimigos.</p>
+            <ul>
+                <li><strong>Vida:</strong> Alta (com alta capacidade de autocura).</li>
+                <li><strong>Ataques:</strong>
+                    <ul>
+                        <li><strong>Mordida da Realidade Distorcida:</strong> Causa dano psíquico e tem chance de confundir ou inverter os controles do alvo.</li>
+                        <li><strong>Ilusão Perfeita:</strong> Cria cópias ilusórias de si mesma ou dos inimigos, causando caos no campo de batalha.</li>
+                        <li><strong>Buraco de Minhoca Pessoal:</strong> Abre pequenos portais para se mover rapidamente ou puxar inimigos para perto.</li>
+                        <li><strong>Colônia Psiônica:</strong> Invoca "Formigas Mentais" que atacam com projeções psíquicas.</li>
+                    </ul>
+                </li>
+                <li><strong>Defesas:</strong>
+                    <ul>
+                        <li><strong>Mente Inquebrável:</strong> Imunidade a efeitos de controle mental e psíquicos.</li>
+                        <li><strong>Regeneração Dimensional:</strong> Regenera vida rapidamente absorvendo energia do ambiente distorcido.</li>
+                        <li><strong>Camuflagem Cósmica:</strong> Torna-se invisível ou distorce sua imagem, dificultando ser alvo.</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="race-section">
+            <h3>Medusa com Corpo de Mulher (Górgona Real, Stheno)</h3>
+            <p>Stheno é a mais poderosa das górgonas, um ser de <strong>beleza mortal e olhar petrificante</strong>. Diferente de suas irmãs menores, ela mantém uma forma quase humana, tornando-a ainda mais traiçoeira. Ela habita ruínas de antigos templos gregos ou cavernas adornadas com estátuas de suas vítimas.</p>
+            <ul>
+                <li><strong>Vida:</strong> Alta.</li>
+                <li><strong>Ataques:</strong>
+                    <ul>
+                        <li><strong>Olhar Petrificante:</strong> O ataque mais temido. Um olhar direto pode transformar instantaneamente o alvo em pedra, removendo-o do combate por um tempo ou até permanentemente.</li>
+                        <li><strong>Chicote de Serpentes:</strong> Ataca com as serpentes em sua cabeça, causando dano de veneno e imobilização.</li>
+                        <li><strong>Garra de Basilisco:</strong> Ataque físico que causa dano moderado e tem chance de reduzir a armadura do alvo.</li>
+                        <li><strong>Névoa da Toxina:</strong> Libera uma nuvem de veneno em área que causa dano contínuo e impede curas.</li>
+                    </ul>
+                </li>
+                <li><strong>Defesas:</strong>
+                    <ul>
+                        <li><strong>Pele Escamosa:</strong> Alta resistência a ataques cortantes e perfurantes.</li>
+                        <li><strong>Aura de Desencantamento:</strong> Dificulta o uso de magias de aprimoramento por parte dos inimigos.</li>
+                        <li><strong>Reflexo da Maldição:</strong> Chance de refletir de volta efeitos de controle de grupo.</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+    </div>
+
+    <div class="sidebar-right-container">
+        <article class="sidebar-right">
+            <div class="image-gallery-section">
+                <h4>Galeria Eldoria</h4>
+                <div class="image-slot">
+                    <img src="./Imagens/1.png" alt="Descrição da Imagem" width="140" height="140">
+                </div>
+
+                <div class="image-slot">
+                    <img src="./Imagens/2.png" alt="Descrição da Imagem" width="140" height="140">
+                </div>
+
+                <div class="image-slot">
+                    <img src="./Imagens/3.png" alt="Descrição da Imagem" width="140" height="140">
+                </div>
+
+                <div class="image-slot">
+                    <img src="./Imagens/4.jpg" alt="Descrição da Imagem" width="140" height="140">
+                </div>
+            </div>
+        </article>
+        
+        <article class="sidebar-right">
+            <div class="image-gallery-section">
+                <h4>Print dos 100 principais</h4>
+                <div class="image-slot">
+                    <img src="./Imagens/foto4.png" alt="Descrição da Imagem" width="140" height="140">
+                </div>
+
+                <div class="image-slot">
+                    <img src="./Imagens/foto5.png" alt="Descrição da Imagem" width="140" height="140">
+                </div>
+                
+                <div class="image-slot">
+                    <img src="./Imagens/foto6.png" alt="Descrição da Imagem" width="140" height="140">
+                </div>
+                
+                <div class="image-slot">
+                    <img src="./Imagens/foto7.png" alt="Descrição da Imagem" width="140" height="140">
+                </div>
+            </div>
+        </article>
+    </div>
+</body>
+</html>

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapas de Eldoria: Desvendando o Continente</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 20px;
+            background-color: #f4f4f4;
+            color: #333;
+            display: flex; /* Use flexbox for the main layout */
+            gap: 20px; /* Space between main columns */
+            justify-content: center; /* Center content horizontally */
+            align-items: flex-start; /* Align content to the top */
+        }
+        .sidebar-left {
+            flex-shrink: 0;
+            width: 280px;
+            padding-top: 20px;
+        }
+        .main-content-wrapper {
+            flex-grow: 1;
+            max-width: 900px;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h1, h2, h3 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        h2 {
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+            margin-top: 40px;
+        }
+        h3 {
+            font-size: 1.5em;
+            margin-top: 30px;
+            text-align: left;
+            color: #d35400;
+        }
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 20px;
+        }
+        ul li {
+            background: #e9e9e9;
+            margin-bottom: 10px;
+            padding: 10px 15px;
+            border-radius: 5px;
+        }
+        ul li strong {
+            color: #d35400;
+        }
+        .section-container {
+            background-color: #fcfcfc;
+            border: 1px solid #eee;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            display: flex; /* Para centralizar o conteúdo dentro da seção */
+            flex-direction: column; /* Coloca os elementos em coluna */
+            align-items: center; /* Centraliza horizontalmente */
+        }
+        .section-container p {
+            margin-bottom: 10px;
+            text-align: justify;
+            width: 100%; /* Para garantir que o texto ocupe a largura da seção */
+        }
+        .section-container img {
+            max-width: 100%; /* Impede que a imagem seja maior que o container */
+            height: auto;
+            border-radius: 5px;
+            margin-top: 15px; /* Espaço entre o texto e a imagem */
+            display: block; /* Garante que a imagem se comporte como um bloco para centralizar */
+        }
+        .note {
+            font-style: italic;
+            color: #777;
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px dashed #ccc;
+        }
+        .login-form, .sidebar-section {
+            background-color: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+            border: 1px solid #eee;
+            margin-bottom: 20px;
+        }
+        .login-form h4, .sidebar-section h4 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            color: #2c3e50;
+            text-align: center;
+        }
+        .login-form label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+        .login-form input {
+            width: calc(100% - 20px);
+            padding: 8px 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .login-form button {
+            background-color: #d35400;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1em;
+            transition: background-color 0.3s ease;
+        }
+        .login-form button:hover {
+            background-color: #e67e22;
+        }
+        .sidebar-section ul {
+            padding: 0;
+            list-style: none;
+        }
+        .sidebar-section li {
+            margin-bottom: 8px;
+        }
+        .sidebar-section a {
+            color: #2c3e50;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .sidebar-section a:hover {
+            color: #d35400;
+            text-decoration: underline;
+        }
+        @media (max-width: 1200px) {
+            body {
+                flex-direction: column;
+                align-items: center;
+                margin: 10px;
+            }
+            .sidebar-left, .main-content-wrapper {
+                width: 100%;
+                max-width: 900px;
+                padding-top: 0;
+            }
+            .section-container {
+                align-items: stretch; /* Alinha os itens à largura total em telas menores */
+            }
+            .section-container p {
+                text-align: left; /* Garante que o texto se alinha à esquerda em telas menores */
+            }
+            .section-container img {
+                margin-top: 10px;
+            }
+        }
+        @media (max-width: 600px) {
+            .main-content-wrapper, .login-form, .sidebar-section {
+                padding: 15px;
+            }
+            h1 {
+                font-size: 2.2em;
+            }
+            h2 {
+                font-size: 1.6em;
+            }
+            h3 {
+                font-size: 1.2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <article class="sidebar-left">
+        <div class="login-form">
+            <h4>Acesso de Aventureiro</h4>
+            <form action="#" method="post">
+                <label for="email">E-mail:</label>
+                <input type="email" id="email" name="email" required>
+                <label for="password">Senha:</label>
+                <input type="password" id="password" name="password" required>
+                <button type="submit">Entrar em Eldoria</button>
+            </form>
+        </div>
+        <p style="text-align: center; margin-top: -10px; margin-bottom: 20px; font-size: 0.9em; color: #666;">
+            Ainda não é um aventureiro? <br><a href="#" style="color: #d35400; text-decoration: none;">Crie sua conta!</a>
+        </p>
+            <div class="sidebar-section">
+                <h4>Pagina Inicial</h4>
+                <ul>
+                    <li><a href="index.html">Pagina Inicial</a></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <h4>Explorando Eldoria</h4>
+                <ul>
+                    <li><a href="castelos.html">Castelos de Eldoria</a></li>
+                    <li><a href="">Cidades e Vilarejos</a></li>
+                    <li><a href="#">Ruínas Antigas</a></li>
+                    <li><a href="#">Locais Mágicos</a></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <h4>Rank de raças e classes</h4>
+                <ul>
+                    <li><a href="rank.html">Rankings</a></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <h4>Mercado do Aventureiro</h4>
+                <ul>
+                    <li><a href="loja de arma e armaduras.html">Loja de armas e armaduras</a></li>
+                    <li><a href="loja_pocoes_itens.html">Loja de Poções e Itens</a></li>
+                    <li><a href="mercadores_raros.html">Mercadores Raros</a></li>
+                    <li><a href="ferreiros_artesaos.html">Ferreiros e Artesãos</a></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <h4>Guia de Monstros</h4>
+                <ul>
+                <ul>
+                    <li><a href="#">Monstros (Nível 1-80)</a></li>
+                    <li><a href="boss lvl99+.html">Chefes Lendários (99+)</a></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <h4>Mapas de Eldoria</h4>
+                <ul>
+                    <li><a href="mapas.html">Mapas de Eldoria</a></li>
+                </ul>
+            </div>
+
+
+            <div class="sidebar-section">
+                <h4>Feedback e Suporte</h4>
+                <ul>
+                    <li><a href="suporte.html">Feedback e Suporte</a></li>
+                </ul>
+            </div>
+    </article>
+
+    <div class="main-content-wrapper">
+        <h1>Mapas de Eldoria: Desvendando o Continente</h1>
+        <p>Eldoria é um continente vasto e diversificado, com regiões distintas que refletem a rica tapeçaria de culturas, perigos e oportunidades. Para o aventureiro destemido, compreender o mapa é o primeiro passo para a glória. Conheça as principais regiões que compõem este mundo fantástico.</p>
+
+
+        <h2>O Continente de Eldoria: Uma Visão Geral</h2>
+
+        <div class="section-container">
+            <h3>Centro e Sul: Coração da Civilização</h3>
+            <p>Uma vasta área de <strong>planícies férteis e florestas temperadas</strong> domina o centro e o sul de Eldoria. Pontilhada por <strong>vilarejos pacíficos e cidades humanas vibrantes</strong>, como a movimentada Valorian, esta é a espinha dorsal da civilização. Aqui, aventureiros iniciantes encontrarão as principais <strong>lojas de armas e armaduras de NPCs</strong> e os <strong>Empórios do Alquimista</strong>, servindo como centros de comércio e preparação essenciais para suas primeiras jornadas. É o berço de muitas histórias e o ponto de partida para a maioria dos heróis.</p>
+            <img src="../imagens-mapas/Valorian.png" alt="Mapa da Região Central e Sul de Eldoria com Valorian">
+        </div>
+
+        <div class="section-container">
+            <h3>Montanhas Rochosas: O Domínio Anão</h3>
+            <p>No centro-norte ou leste do continente, uma <strong>imponente cordilheira de montanhas rochosas</strong> se ergue, marcada por picos nevados e vales profundos. Este é o domínio inquestionável dos <strong>Anões</strong>. Repletas de <strong>cavernas colossais e passagens subterrâneas intrincadas</strong>, essas montanhas abrigam as lendárias <strong>forjas e oficinas dos Ferreiros e Artesãos Anões</strong>. Aqui, o calor do magma encontra o brilho dos minérios, e o som dos martelos ecoa em câmaras gigantescas, onde armas e artefatos de qualidade inigualável são forjados.</p>
+            <img src="../imagens-mapas/monti senti.png" alt="Mapa da Montanha Sentinela e Domínio Anão">
+        </div>
+
+        <div class="section-container">
+            <h3>Ruínas Antigas: Eco de Eras Esquecidas</h3>
+            <p>Espalhadas por todo o mapa, mas frequentemente localizadas em <strong>áreas remotas e inóspitas</strong> como montanhas densas, pântanos misteriosos ou até mesmo ilhas vulcânicas, estão as sombrias <strong>Ruínas Antigas</strong>. Representadas por marcas escuras e misteriosas no mapa, são vestígios de uma civilização perdida. As <strong>ruínas de Nível 40</strong> podem ser encontradas mais próximas das áreas civilizadas, convidando aventureiros a testar suas habilidades. Já as de <strong>Nível 99+</strong> residem em locais extremamente isolados e perigosos, como o coração de florestas amaldiçoadas, guardando os desafios mais formidáveis e os tesouros mais lendários de Eldoria.</p>
+            <img src="../imagens-mapas/mapa.png" alt="Mapa com marcações de Ruínas Antigas">
+        </div>
+
+        <div class="section-container">
+            <h3>Locais Mágicos: Domínios Arcanos</h3>
+            <p>Verdadeiros santuários de poder, os <strong>Locais Mágicos</strong> são representados por características geográficas imbuídas de energia arcana. Podem ser <strong>florestas antigas e luminosas</strong> (domínios dos <strong>Elfos Brancos</strong>), <strong>pântanos densos</strong> com emanações misteriosas, ou <strong>picos de montanhas</strong> envoltos em névoa arcana. Auras brilhantes, padrões rúnicos no chão ou árvores ancestrais com folhas luminosas marcam esses pontos no mapa, atraindo e fortalecendo os magos. As <strong>florestas densas e sombrias</strong>, por outro lado, seriam associadas aos domínios dos <strong>Elfos Negros</strong>, onde a magia furtiva prospera.</p>
+            <img src="../imagens-mapas/Floris SUSU.png" alt="Mapa da Floresta Sussurrante e Locais Mágicos">
+        </div>
+
+        <div class="section-container">
+            <h3>Mercadores Raros: Tesouros Errantes</h3>
+            <p>Você não encontrará um local fixo para os <strong>Mercadores Raros</strong> no mapa. Eles são figuras enigmáticas que surgem em <strong>pontos aleatórios por todo o continente de Eldoria</strong>, representados talvez por pequenos ícones brilhantes que aparecem e desaparecem. Sua natureza transitória os torna imprevisíveis e altamente cobiçados, pois são a única fonte de itens raros e aprimorados, adquiridos com Moedas VIP. Fique atento, pois uma aparição pode ser a chance de obter um poder sem igual!</p>
+            <img src="../imagens-mapas/continente.png" alt="Mapa geral de Eldoria com pontos de Mercadores Raros">
+        </div>
+
+        <div class="section-container">
+            <h3>Mar e Litorais: Horizontes Além da Terra</h3>
+            <p>Eldoria é abraçada por um <strong>vasto oceano</strong>, com <strong>portos comerciais</strong> movimentados nas cidades litorâneas, como Valorian. Estes pontos servem como portas de entrada e saída para o continente, permitindo o comércio e a exploração naval. Além das costas conhecidas, o mapa insinua a existência de <strong>ilhas inexploradas ou arquipélagos misteriosos</strong> ao longe, convidando os mais aventureiros a desvendarem seus segredos e perigos.</p>
+            <img src="../imagens-mapas/Valorian.png" alt="Região Litorânea e Portos de Eldoria">
+        </div>
+
+        <p class="note">Explore cada canto de Eldoria com sabedoria e coragem. O continente guarda tanto perigos quanto recompensas incalculáveis!</p>
+    </div>
+
+    <script>
+        // O script do cronômetro não é necessário nesta página
+    </script>
+</body>
+</html>
