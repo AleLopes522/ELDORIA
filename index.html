@@ -298,6 +298,8 @@
                 font-size: 0.6em;
             }
         }
+
+
     </style>
 </head>
 <body>
@@ -605,7 +607,8 @@ document.getElementById('imagePreviewModal').addEventListener('click', (e) => {
         // Defina a data final do cronômetro aqui.
         // Formato: "NomeDoMês Dia, Ano HH:MM:SS" (Ex: "Dec 31, 2025 23:59:59")
         // O cronômetro está configurado para 31 de dezembro de 2025.
-        const countDownDate = new Date("Dec 31, 2025 23:59:59").getTime();
+        const countDownDate = new Date().getTime() + (250 * 24 * 60 * 60 * 1000);
+
 
         // Atualiza o cronômetro a cada 1 segundo
         const x = setInterval(function() {
